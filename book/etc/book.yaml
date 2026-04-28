@@ -1,0 +1,16 @@
+Name: book.rpc
+ListenOn: 0.0.0.0:8002
+Etcd:
+  Hosts:
+  - 127.0.0.1:2379
+  Key: book.rpc
+Database:
+  Type: sqlite # mysql OR sqlite
+  Host: I:\Codes\Go\study-go-zero\book\database.db
+  Port: "3306"
+  User: "root"
+  Password: "123456"
+  DBName: "user"
+Redis:
+  Host: localhost:6379
+  Key: local

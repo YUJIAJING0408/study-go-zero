@@ -1,0 +1,21 @@
+Name: gateway-api
+Host: 0.0.0.0
+Port: 8888
+Auth:
+    AccessSecret: "user-secret"
+    AccessExpire: 86400000000000
+UserRpc:
+    Etcd:
+        Key: user.rpc
+        Hosts:
+            - localhost:2379
+BookRpc:
+    Etcd:
+        Key: book.rpc
+        Hosts:
+            - localhost:2379
+OrderRpc:
+    Etcd:
+        Key: order.rpc
+        Hosts:
+            - localhost:2379

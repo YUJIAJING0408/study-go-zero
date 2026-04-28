@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package book;
+option go_package="./book";
+
+message ListBooksRequest {
+  int64 page=1;
+  int64 pageSize=2;
+}
+
+message BookInfo {
+  string name=1;
+  double price=2;
+}
+
+message ListBooksResponse {
+   repeated BookInfo books=1;
+   
+}
+
+service Book {
+  rpc List(ListBooksRequest) returns(ListBooksResponse);
+}

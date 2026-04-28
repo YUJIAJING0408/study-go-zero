@@ -1,0 +1,57 @@
+syntax = "v1"
+
+type RegisterRequest {
+	UserName string `json:"user_name"`
+	Password string `json:"password"`
+}
+
+type RegisterResponse {
+	Ok bool `json:"ok"`
+}
+
+type LoginRequest {
+	UserName string `json:"user_name"`
+	Password string `json:"password"`
+}
+
+type LoginResponse {
+	Ok           bool   `json:"ok"`
+	UserID       int64  `json:"user_ID"`
+	AccessToken  string `json:"access_token"`
+	RefreshToken string `json:"refresh_token"`
+}
+
+type BookRequest {
+	Page     int64 `json:"page"`
+	PageSize int64 `json:"page_size"`
+}
+
+type Book {
+	Name  string  `json:"name"`
+	Price float64 `json:"price"`
+}
+
+type BookResponse {
+	Books []Book `json:"books"`
+}
+
+@server (
+	prefix: /api
+)
+service gateway-api {
+	@handler Register
+	post /register (RegisterRequest) returns (RegisterResponse)
+
+	@handler Login
+	post /login (LoginRequest) returns (LoginResponse)
+}
+
+@server (
+	prefix: /api
+	jwt:    Auth // 受jwt保护的接口，必须携带有效token，Auth对应了config.Config结构体中
+)
+service gateway-api {
+	@handler GetList
+	get /books (BookRequest) returns (BookResponse)
+}
+

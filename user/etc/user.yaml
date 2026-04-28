@@ -1,0 +1,18 @@
+Name: user.rpc
+ListenOn: 0.0.0.0:8001
+Etcd:
+  Hosts:
+  - 127.0.0.1:2379
+  Key: user.rpc
+Database:
+  Type: sqlite # mysql OR sqlite
+  Host: I:\Codes\Go\study-go-zero\user\database.db
+  Port: "3306"
+  User: "root"
+  Password: "123456"
+  DBName: "user"
+Redis:
+  Host: localhost:6379
+  Key: local
+Snowflake:
+  Node: 1
